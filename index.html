@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colonias por código postal · México</title>
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./viewer.css">
+  <script src="./vendor/leaflet.js" defer></script>
+  <script type="module" src="./viewer.mjs"></script>
+</head>
+<body>
+  <main>
+    <div id="map" aria-label="Mapa de códigos postales"></div>
+    <div id="labels" aria-label="Conteos de colonias" role="group"></div>
+    <button id="fit" aria-label="Centrar mapa" title="Centrar mapa" disabled>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="8"/>
+        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        <path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>
+      </svg>
+    </button>
+    <button id="toggle-panel" aria-controls="panel" aria-expanded="true">Ocultar panel</button>
+  </main>
+  <aside id="panel" aria-label="Controles del mapa">
+    <header>
+      <h1>Colonias por código postal</h1>
+      <div id="legend" role="group" aria-label="Categorías de polígonos">
+        <p>Catálogo actual → Catálogo ampliado</p>
+        <label data-impact="unchanged"><input type="checkbox" checked>Verde: sin cambios.</label>
+        <label data-impact="increased"><input type="checkbox" checked>Rojo: más colonias en un CP existente.</label>
+        <label data-impact="new"><input type="checkbox" checked>Anaranjado: CP nuevo en el catálogo.</label>
+      </div>
+      <form id="search">
+        <input id="cp" aria-label="Buscar CP en los estados seleccionados" placeholder="CP de 5 dígitos" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+        <button>Buscar</button>
+      </form>
+      <div role="status" id="message">Cargando estados…</div>
+    </header>
+    <section aria-labelledby="heading">
+      <h2 id="heading">Estados <span id="total"></span></h2>
+      <div id="states"></div>
+      <div id="state-actions">
+        <button id="select-all" type="button">Seleccionar todos</button>
+        <button id="clear" type="button">Deseleccionar todos</button>
+      </div>
+    </section>
+    <label class="base"><input id="tiles" type="checkbox" checked>Mapa base de OpenStreetMap</label>
+  </aside>
+  <dialog aria-labelledby="title" aria-describedby="summary">
+    <header>
+      <div class="row"><h2 id="title"></h2><button id="close" aria-label="Cerrar" autofocus>×</button></div>
+      <p id="summary"></p>
+    </header>
+    <div id="names" role="region" tabindex="0" aria-label="Colonias y zonas"></div>
+  </dialog>
+</body>
+</html>
